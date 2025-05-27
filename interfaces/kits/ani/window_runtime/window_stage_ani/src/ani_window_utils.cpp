@@ -26,6 +26,7 @@
 #include "foundation/arkui/ace_engine/interfaces/inner_api/ace/ui_content.h"
 #include "ipc_skeleton.h"
 #include "window_manager_hilog.h"
+#include <ani_signature_builder.h>
 
 namespace OHOS {
 namespace Rosen {
@@ -45,6 +46,8 @@ std::string GetHexColor(uint32_t color)
     return finalColor;
 }
 }
+
+using namespace arkts::ani_signature;
 
 ani_status AniWindowUtils::GetStdString(ani_env *env, ani_string ani_str, std::string &result)
 {
@@ -303,8 +306,8 @@ ani_object AniWindowUtils::CreateAniSize(ani_env* env, int32_t width, int32_t he
         TLOGE(WmsLogTag::DEFAULT, "[ANI] fail to new obj");
         return AniWindowUtils::CreateAniUndefined(env);
     }
-    CallAniMethodVoid(env, aniRect, aniClass, "<set>width", nullptr, ani_int(width));
-    CallAniMethodVoid(env, aniRect, aniClass, "<set>height", nullptr, ani_int(height));
+    CallAniMethodVoid(env, aniRect, aniClass, Builder::BuildSetterName("width").c_str(), nullptr, ani_int(width));
+    CallAniMethodVoid(env, aniRect, aniClass, Builder::BuildSetterName("height").c_str(), nullptr, ani_int(height));
     return aniRect;
 }
 
@@ -329,18 +332,19 @@ ani_object AniWindowUtils::CreateAniDecorButtonStyle(ani_env* env, const DecorBu
         TLOGE(WmsLogTag::WMS_DECOR, "[ANI] fail to new obj");
         return AniWindowUtils::CreateAniUndefined(env);
     }
+    CallAniMethodVoid(env, aniDecorButtonStyle, aniClass, Builder::BuildSetterName("colorMode").c_str(),
+        nullptr, ani_long(decorButtonStyle.colorMode));
+    CallAniMethodVoid(env, aniDecorButtonStyle, aniClass, Builder::BuildSetterName("buttonBackgroundSize").c_str(),
+        nullptr, ani_int(decorButtonStyle.buttonBackgroundSize));
+    CallAniMethodVoid(env, aniDecorButtonStyle, aniClass, Builder::BuildSetterName("spacingBetweenButtons").c_str(),
+        nullptr, ani_int(decorButtonStyle.spacingBetweenButtons));
+    CallAniMethodVoid(env, aniDecorButtonStyle, aniClass, Builder::BuildSetterName("closeButtonRightMargin").c_str(),
+        nullptr, ani_int(decorButtonStyle.closeButtonRightMargin));
+    CallAniMethodVoid(env, aniDecorButtonStyle, aniClass, Builder::BuildSetterName("buttonIconSize").c_str(),
+        nullptr, ani_int(decorButtonStyle.buttonIconSize));
     CallAniMethodVoid(env, aniDecorButtonStyle, aniClass,
-        "<set>colorMode", nullptr, ani_long(decorButtonStyle.colorMode));
-    CallAniMethodVoid(env, aniDecorButtonStyle, aniClass,
-        "<set>buttonBackgroundSize", nullptr, ani_int(decorButtonStyle.buttonBackgroundSize));
-    CallAniMethodVoid(env, aniDecorButtonStyle, aniClass,
-        "<set>spacingBetweenButtons", nullptr, ani_int(decorButtonStyle.spacingBetweenButtons));
-    CallAniMethodVoid(env, aniDecorButtonStyle, aniClass,
-        "<set>closeButtonRightMargin", nullptr, ani_int(decorButtonStyle.closeButtonRightMargin));
-    CallAniMethodVoid(env, aniDecorButtonStyle, aniClass,
-        "<set>buttonIconSize", nullptr, ani_int(decorButtonStyle.buttonIconSize));
-    CallAniMethodVoid(env, aniDecorButtonStyle, aniClass,
-        "<set>buttonBackgroundCornerRadius", nullptr, ani_int(decorButtonStyle.buttonBackgroundCornerRadius));
+        Builder::BuildSetterName("buttonBackgroundCornerRadius").c_str(),
+        nullptr, ani_int(decorButtonStyle.buttonBackgroundCornerRadius));
     return aniDecorButtonStyle;
 }
 
@@ -365,10 +369,14 @@ ani_object AniWindowUtils::CreateAniTitleButtonRect(ani_env* env, const TitleBut
         TLOGE(WmsLogTag::WMS_DECOR, "[ANI] fail to new obj");
         return AniWindowUtils::CreateAniUndefined(env);
     }
-    CallAniMethodVoid(env, aniTitleButtonRect, aniClass, "<set>right", nullptr, ani_double(titleButtonRect.posX_));
-    CallAniMethodVoid(env, aniTitleButtonRect, aniClass, "<set>top", nullptr, ani_double(titleButtonRect.posY_));
-    CallAniMethodVoid(env, aniTitleButtonRect, aniClass, "<set>width", nullptr, ani_double(titleButtonRect.width_));
-    CallAniMethodVoid(env, aniTitleButtonRect, aniClass, "<set>height", nullptr, ani_double(titleButtonRect.height_));
+    CallAniMethodVoid(env, aniTitleButtonRect, aniClass, Builder::BuildSetterName("right").c_str(), nullptr,
+        ani_double(titleButtonRect.posX_));
+    CallAniMethodVoid(env, aniTitleButtonRect, aniClass, Builder::BuildSetterName("top").c_str(), nullptr,
+        ani_double(titleButtonRect.posY_));
+    CallAniMethodVoid(env, aniTitleButtonRect, aniClass, Builder::BuildSetterName("width").c_str(), nullptr,
+        ani_double(titleButtonRect.width_));
+    CallAniMethodVoid(env, aniTitleButtonRect, aniClass, Builder::BuildSetterName("height").c_str(), nullptr,
+        ani_double(titleButtonRect.height_));
     return aniTitleButtonRect;
 }
 
@@ -415,10 +423,14 @@ ani_object AniWindowUtils::CreateAniRect(ani_env* env, const Rect& rect)
         TLOGE(WmsLogTag::DEFAULT, "[ANI] fail to create new obj");
         return AniWindowUtils::CreateAniUndefined(env);
     }
-    CallAniMethodVoid(env, aniRect, aniClass, "<set>left", nullptr, ani_int(rect.posX_));
-    CallAniMethodVoid(env, aniRect, aniClass, "<set>top", nullptr, ani_int(rect.posY_));
-    CallAniMethodVoid(env, aniRect, aniClass, "<set>width", nullptr, ani_int(rect.width_));
-    CallAniMethodVoid(env, aniRect, aniClass, "<set>height", nullptr, ani_int(rect.height_));
+    CallAniMethodVoid(env, aniRect, aniClass, Builder::BuildSetterName("left").c_str(), nullptr,
+        ani_int(rect.posX_));
+    CallAniMethodVoid(env, aniRect, aniClass, Builder::BuildSetterName("top").c_str(), nullptr,
+        ani_int(rect.posY_));
+    CallAniMethodVoid(env, aniRect, aniClass, Builder::BuildSetterName("width").c_str(), nullptr,
+        ani_int(rect.width_));
+    CallAniMethodVoid(env, aniRect, aniClass, Builder::BuildSetterName("height").c_str(), nullptr,
+        ani_int(rect.height_));
     return aniRect;
 }
 
@@ -443,15 +455,15 @@ ani_object AniWindowUtils::CreateAniAvoidArea(ani_env* env, const AvoidArea& avo
         TLOGE(WmsLogTag::DEFAULT, "[ANI] fail to new obj");
         return AniWindowUtils::CreateAniUndefined(env);
     }
-    CallAniMethodVoid(env, aniAvoidArea, aniClass, "<set>visible", nullptr,
+    CallAniMethodVoid(env, aniAvoidArea, aniClass, Builder::BuildSetterName("visible").c_str(), nullptr,
         ani_boolean(type != AvoidAreaType::TYPE_CUTOUT));
-    CallAniMethodVoid(env, aniAvoidArea, aniClass, "<set>leftRect", nullptr,
+    CallAniMethodVoid(env, aniAvoidArea, aniClass, Builder::BuildSetterName("leftRect").c_str(), nullptr,
         CreateAniRect(env, avoidArea.leftRect_));
-    CallAniMethodVoid(env, aniAvoidArea, aniClass, "<set>topRect", nullptr,
+    CallAniMethodVoid(env, aniAvoidArea, aniClass, Builder::BuildSetterName("topRect").c_str(), nullptr,
         CreateAniRect(env, avoidArea.topRect_));
-    CallAniMethodVoid(env, aniAvoidArea, aniClass, "<set>rightRect", nullptr,
+    CallAniMethodVoid(env, aniAvoidArea, aniClass, Builder::BuildSetterName("rightRect").c_str(), nullptr,
         CreateAniRect(env, avoidArea.rightRect_));
-    CallAniMethodVoid(env, aniAvoidArea, aniClass, "<set>bottomRect", nullptr,
+    CallAniMethodVoid(env, aniAvoidArea, aniClass, Builder::BuildSetterName("bottomRect").c_str(), nullptr,
         CreateAniRect(env, avoidArea.bottomRect_));
     return aniAvoidArea;
 }
@@ -477,9 +489,9 @@ ani_object AniWindowUtils::CreateAniKeyboardInfo(ani_env* env, const KeyboardPan
         TLOGE(WmsLogTag::WMS_KEYBOARD, "[ANI] failed to new obj");
         return AniWindowUtils::CreateAniUndefined(env);
     }
-    CallAniMethodVoid(env, keyboardInfo, aniClass, "<set>beginRect", nullptr,
+    CallAniMethodVoid(env, keyboardInfo, aniClass, Builder::BuildSetterName("beginRect").c_str(), nullptr,
         CreateAniRect(env, keyboardPanelInfo.beginRect_));
-    CallAniMethodVoid(env, keyboardInfo, aniClass, "<set>endRect", nullptr,
+    CallAniMethodVoid(env, keyboardInfo, aniClass, Builder::BuildSetterName("endRect").c_str(), nullptr,
         CreateAniRect(env, keyboardPanelInfo.endRect_));
     return keyboardInfo;
 }
@@ -503,7 +515,8 @@ ani_object AniWindowUtils::CreateAniSystemBarTintState(ani_env* env, DisplayId d
         TLOGE(WmsLogTag::DEFAULT, "[ANI] fail to new obj");
         return AniWindowUtils::CreateAniUndefined(env);
     }
-    CallAniMethodVoid(env, state, aniClass, "<set>displayId", nullptr, static_cast<ani_long>(displayId));
+    CallAniMethodVoid(env, state, aniClass, Builder::BuildSetterName("displayId").c_str(), nullptr,
+        static_cast<ani_long>(displayId));
     ani_array_ref regionTintArray = nullptr;
     ani_class regionTintCls;
     if (env->FindClass("@ohos.window.window.SystemBarRegionTintInternal", &regionTintCls) != ANI_OK) {
@@ -520,7 +533,7 @@ ani_object AniWindowUtils::CreateAniSystemBarTintState(ani_env* env, DisplayId d
             return AniWindowUtils::CreateAniUndefined(env);
         }
     }
-    CallAniMethodVoid(env, state, aniClass, "<set>regionTint", nullptr, regionTintArray);
+    CallAniMethodVoid(env, state, aniClass, Builder::BuildSetterName("regionTint").c_str(), nullptr, regionTintArray);
     return state;
 }
 
@@ -542,25 +555,30 @@ ani_object AniWindowUtils::CreateAniSystemBarRegionTint(ani_env* env, const Syst
         return AniWindowUtils::CreateAniUndefined(env);
     }
     if (NATIVE_JS_TO_WINDOW_TYPE_MAP.count(tint.type_) != 0) {
-        CallAniMethodVoid(env, regionTint, regionTintCls, "<set>type", nullptr,
+        CallAniMethodVoid(env, regionTint, regionTintCls, Builder::BuildSetterName("type").c_str(), nullptr,
             ani_long(NATIVE_JS_TO_WINDOW_TYPE_MAP.at(tint.type_)));
     } else {
-        CallAniMethodVoid(env, regionTint, regionTintCls, "<set>type", nullptr, ani_long(tint.type_));
+        CallAniMethodVoid(env, regionTint, regionTintCls, Builder::BuildSetterName("type").c_str(), nullptr,
+            ani_long(tint.type_));
     }
-    CallAniMethodVoid(env, regionTint, regionTintCls, "<set>isEnable", nullptr, ani_boolean(tint.prop_.enable_));
+    CallAniMethodVoid(env, regionTint, regionTintCls, Builder::BuildSetterName("isEnable").c_str(), nullptr,
+        ani_boolean(tint.prop_.enable_));
     ani_string backgroundColor;
     if (GetAniString(env, GetHexColor(tint.prop_.backgroundColor_), &backgroundColor) != ANI_OK) {
         TLOGE(WmsLogTag::DEFAULT, "[ANI] create string failed");
         return AniWindowUtils::CreateAniUndefined(env);
     }
-    CallAniMethodVoid(env, regionTint, regionTintCls, "<set>backgroundColor", nullptr, backgroundColor);
+    CallAniMethodVoid(env, regionTint, regionTintCls, Builder::BuildSetterName("backgroundColor").c_str(), nullptr,
+        backgroundColor);
     ani_string contentColor;
     if (GetAniString(env, GetHexColor(tint.prop_.contentColor_), &contentColor) != ANI_OK) {
         TLOGE(WmsLogTag::DEFAULT, "[ANI] create string failed");
         return AniWindowUtils::CreateAniUndefined(env);
     }
-    CallAniMethodVoid(env, regionTint, regionTintCls, "<set>contentColor", nullptr, contentColor);
-    CallAniMethodVoid(env, regionTint, regionTintCls, "<set>region", nullptr, CreateAniRect(env, tint.region_));
+    CallAniMethodVoid(env, regionTint, regionTintCls, Builder::BuildSetterName("contentColor").c_str(), nullptr,
+        contentColor);
+    CallAniMethodVoid(env, regionTint, regionTintCls, Builder::BuildSetterName("region").c_str(), nullptr,
+        CreateAniRect(env, tint.region_));
     return regionTint;
 }
 
@@ -599,13 +617,13 @@ ani_object AniWindowUtils::CreateAniRotationChangeInfo(ani_env* env, const Rotat
         TLOGE(WmsLogTag::WMS_ROTATION, "[ANI] Enum_GetEnumItemByName failed");
         return AniWindowUtils::CreateAniUndefined(env);
     }
-    CallAniMethodVoid(env, RotationChangeInfo, aniClass, "<set>type", nullptr,
+    CallAniMethodVoid(env, RotationChangeInfo, aniClass, Builder::BuildSetterName("type").c_str(), nullptr,
         rotationChangeTypeItem);
-    CallAniMethodVoid(env, RotationChangeInfo, aniClass, "<set>orientation", nullptr,
+    CallAniMethodVoid(env, RotationChangeInfo, aniClass, Builder::BuildSetterName("orientation").c_str(), nullptr,
         ani_int(info.orientation_));
-    CallAniMethodVoid(env, RotationChangeInfo, aniClass, "<set>displayId", nullptr,
+    CallAniMethodVoid(env, RotationChangeInfo, aniClass, Builder::BuildSetterName("displayId").c_str(), nullptr,
         ani_long(info.displayId_));
-    CallAniMethodVoid(env, RotationChangeInfo, aniClass, "<set>displayRect", nullptr,
+    CallAniMethodVoid(env, RotationChangeInfo, aniClass, Builder::BuildSetterName("displayRect").c_str(), nullptr,
         CreateAniRect(env, info.displayRect_));
     return RotationChangeInfo;
 }
@@ -744,7 +762,8 @@ void AniWindowUtils::SetSystemPropertiesWindowRect(ani_env* env, const sptr<Wind
 {
     Rect rect = window->GetRect();
     ani_object aniWindowRect = CreateAniRect(env, rect);
-    CallAniMethodVoid(env, systemProperties, clsName, "<set>windowRect", nullptr, aniWindowRect);
+    CallAniMethodVoid(env, systemProperties, clsName, Builder::BuildSetterName("windowRect").c_str(), nullptr,
+        aniWindowRect);
 }
 
 void AniWindowUtils::SetSystemPropertiesDrawableRect(ani_env* env, const sptr<Window>& window,
@@ -765,7 +784,8 @@ void AniWindowUtils::SetSystemPropertiesDrawableRect(ani_env* env, const sptr<Wi
         return;
     }
 
-    CallAniMethodVoid(env, systemProperties, clsName, "<set>drawableRect", nullptr, aniDrawableRect);
+    CallAniMethodVoid(env, systemProperties, clsName, Builder::BuildSetterName("drawableRect").c_str(), nullptr,
+        aniDrawableRect);
 }
 
 void AniWindowUtils::SetSystemPropertiesWindowType(ani_env* env, const sptr<Window>& window,
@@ -781,7 +801,7 @@ void AniWindowUtils::SetSystemPropertiesWindowIsLayoutFullScreen(ani_env* env, c
 {
     TLOGI(WmsLogTag::DEFAULT, "[ANI]");
     bool isLayotFullScreen = window->IsLayoutFullScreen();
-    CallAniMethodVoid(env, systemProperties, clsName, "<set>isLayoutFullScreen", nullptr,
+    CallAniMethodVoid(env, systemProperties, clsName, Builder::BuildSetterName("isLayoutFullScreen").c_str(), nullptr,
         static_cast<ani_boolean>(isLayotFullScreen));
 }
 
@@ -791,7 +811,7 @@ void AniWindowUtils::SetSystemPropertiesWindowIsFullScreen(ani_env* env, const s
 {
     TLOGI(WmsLogTag::DEFAULT, "[ANI]");
     bool isFullScreen = window->IsFullScreen();
-    CallAniMethodVoid(env, systemProperties, clsName, "<set>isFullScreen", nullptr,
+    CallAniMethodVoid(env, systemProperties, clsName, Builder::BuildSetterName("isFullScreen").c_str(), nullptr,
         static_cast<ani_boolean>(isFullScreen));
 }
 
@@ -800,7 +820,7 @@ void AniWindowUtils::SetSystemPropertiesWindowTouchable(ani_env* env, const sptr
 {
     TLOGI(WmsLogTag::DEFAULT, "[ANI]");
     bool windowTouchable = window->GetTouchable();
-    CallAniMethodVoid(env, systemProperties, clsName, "<set>touchable", nullptr,
+    CallAniMethodVoid(env, systemProperties, clsName, Builder::BuildSetterName("touchable").c_str(), nullptr,
         static_cast<ani_boolean>(windowTouchable));
 }
 
@@ -809,7 +829,7 @@ void AniWindowUtils::SetSystemPropertiesWindowFousable(ani_env* env, const sptr<
 {
     TLOGI(WmsLogTag::DEFAULT, "[ANI]");
     bool windowFousable = window->GetFocusable();
-    CallAniMethodVoid(env, systemProperties, clsName, "<set>focusable", nullptr,
+    CallAniMethodVoid(env, systemProperties, clsName, Builder::BuildSetterName("focusable").c_str(), nullptr,
         static_cast<ani_boolean>(windowFousable));
 }
 
@@ -818,7 +838,7 @@ void AniWindowUtils::SetSystemPropertiesWindowIsPrivacyMode(ani_env* env, const 
 {
     TLOGI(WmsLogTag::WMS_ATTRIBUTE, "[ANI]");
     bool windowIsPrivacyMode = window->IsPrivacyMode();
-    CallAniMethodVoid(env, systemProperties, clsName, "<set>isPrivacyMode", nullptr,
+    CallAniMethodVoid(env, systemProperties, clsName, Builder::BuildSetterName("isPrivacyMode").c_str(), nullptr,
         static_cast<ani_boolean>(windowIsPrivacyMode));
 }
 
@@ -827,7 +847,7 @@ void AniWindowUtils::SetSystemPropertiesWindowIsKeepScreenOn(ani_env* env, const
 {
     TLOGI(WmsLogTag::WMS_ATTRIBUTE, "[ANI]");
     bool windowIsKeepScreenOn = window->IsKeepScreenOn();
-    CallAniMethodVoid(env, systemProperties, clsName, "<set>isKeepScreenOn", nullptr,
+    CallAniMethodVoid(env, systemProperties, clsName, Builder::BuildSetterName("isKeepScreenOn").c_str(), nullptr,
         static_cast<ani_boolean>(windowIsKeepScreenOn));
 }
 
@@ -836,7 +856,7 @@ void AniWindowUtils::SetSystemPropertiesWindowBrightness(ani_env* env, const spt
 {
     TLOGI(WmsLogTag::WMS_ATTRIBUTE, "[ANI]");
     float windowBrightness = window->GetBrightness();
-    CallAniMethodVoid(env, systemProperties, clsName, "<set>brightness", nullptr,
+    CallAniMethodVoid(env, systemProperties, clsName, Builder::BuildSetterName("brightness").c_str(), nullptr,
         static_cast<ani_float>(windowBrightness));
 }
 
@@ -846,7 +866,7 @@ void AniWindowUtils::SetSystemPropertiesWindowIsTransparent(ani_env* env, const 
 {
     TLOGI(WmsLogTag::WMS_ATTRIBUTE, "[ANI]");
     bool isTransparent = window->IsTransparent();
-    CallAniMethodVoid(env, systemProperties, clsName, "<set>isTransparent", nullptr,
+    CallAniMethodVoid(env, systemProperties, clsName, Builder::BuildSetterName("isTransparent").c_str(), nullptr,
         static_cast<ani_boolean>(isTransparent));
 }
 
@@ -856,7 +876,7 @@ void AniWindowUtils::SetSystemPropertiesWindowIsRoundCorner(ani_env* env, const 
 {
     TLOGI(WmsLogTag::WMS_ATTRIBUTE, "[ANI]");
     bool windowIsRoundCorner {false};
-    CallAniMethodVoid(env, systemProperties, clsName, "<set>isRoundCorner", nullptr,
+    CallAniMethodVoid(env, systemProperties, clsName, Builder::BuildSetterName("isRoundCorner").c_str(), nullptr,
         static_cast<ani_boolean>(windowIsRoundCorner));
 }
 
@@ -866,7 +886,7 @@ void AniWindowUtils::SetSystemPropertiesWindowDimBehindValue(ani_env* env, const
 {
     TLOGI(WmsLogTag::WMS_ATTRIBUTE, "[ANI]");
     int windowDimBehindValue {0};
-    CallAniMethodVoid(env, systemProperties, clsName, "<set>dimBehindValue", nullptr,
+    CallAniMethodVoid(env, systemProperties, clsName, Builder::BuildSetterName("dimBehindValue").c_str(), nullptr,
         static_cast<ani_int>(windowDimBehindValue));
 }
 
@@ -876,7 +896,7 @@ void AniWindowUtils::SetSystemPropertiesWindowId(ani_env* env, const sptr<Window
 {
     TLOGI(WmsLogTag::WMS_ATTRIBUTE, "[ANI]");
     uint32_t windowId = window->GetWindowId();
-    CallAniMethodVoid(env, systemProperties, clsName, "<set>id", nullptr,
+    CallAniMethodVoid(env, systemProperties, clsName, Builder::BuildSetterName("id").c_str(), nullptr,
         static_cast<ani_int>(windowId));
 }
 
@@ -885,7 +905,7 @@ void AniWindowUtils::SetSystemPropertiesDisplayId(ani_env* env, const sptr<Windo
 {
     TLOGI(WmsLogTag::WMS_ATTRIBUTE, "[ANI]");
     uint32_t displayId = window->GetDisplayId();
-    CallAniMethodVoid(env, systemProperties, clsName, "<set>displayIdInternal", nullptr,
+    CallAniMethodVoid(env, systemProperties, clsName, Builder::BuildSetterName("displayIdInternal").c_str(), nullptr,
         static_cast<ani_long>(displayId));
 }
 
@@ -899,7 +919,7 @@ void AniWindowUtils::SetSystemPropertiesWindowName(ani_env* env, const sptr<Wind
         TLOGE(WmsLogTag::WMS_ATTRIBUTE, "get ANI string failed");
         return;
     }
-    CallAniMethodVoid(env, systemProperties, clsName, "<set>name", nullptr, aniWindowName);
+    CallAniMethodVoid(env, systemProperties, clsName, Builder::BuildSetterName("name").c_str(), nullptr, aniWindowName);
 }
 
 ani_object AniWindowUtils::CreateWindowsProperties(ani_env* env, const sptr<Window>& window)
