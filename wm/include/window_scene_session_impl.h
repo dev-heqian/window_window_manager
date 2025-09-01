@@ -79,6 +79,8 @@ public:
 
     void PerformBack() override;
     WMError SetAspectRatio(float ratio) override;
+    WMError SetContentAspectRatio(
+        float ratio, bool isPersistent, bool needUpdateRect, const WindowDecoration& decoration) override;
     WMError ResetAspectRatio() override;
     WMError SetGlobalMaximizeMode(MaximizeMode mode) override;
     MaximizeMode GetGlobalMaximizeMode() const override;

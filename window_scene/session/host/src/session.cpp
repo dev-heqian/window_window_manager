@@ -4864,4 +4864,16 @@ std::shared_ptr<RSUIContext> Session::GetRSUIContext(const char* caller)
           caller, RSAdapterUtil::RSUIContextToStr(rsUIContext_).c_str(), GetPersistentId(), screenId);
     return rsUIContext_;
 }
+
+WSError Session::SetDecorVisible(bool isVisible) override
+{
+    TLOGD(WmsLogTag::WMS_DECOR, "isVisible: %{public}d", isVisible);
+    isDecorVisible_ = isVisible;
+    return WSError::WS_OK;
+}
+
+bool IsDecorVisible() const
+{
+    return isDecorVisible_;
+}
 } // namespace OHOS::Rosen
