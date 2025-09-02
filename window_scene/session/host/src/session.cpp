@@ -179,12 +179,19 @@ void Session::SetSurfaceNode(const std::shared_ptr<RSSurfaceNode>& surfaceNode)
     RSAdapterUtil::SetRSUIContext(surfaceNode, GetRSUIContext(), true);
     std::lock_guard<std::mutex> lock(surfaceNodeMutex_);
     surfaceNode_ = surfaceNode;
+    shadowSurfaceNode_ = surfaceNode ? surfaceNode->CreateShadowSurfaceNode() : nullptr;
 }
 
 std::shared_ptr<RSSurfaceNode> Session::GetSurfaceNode() const
 {
     std::lock_guard<std::mutex> lock(surfaceNodeMutex_);
     return surfaceNode_;
+}
+
+std::shared_ptr<RSSurfaceNode> Session::GetShadowSurfaceNode() const
+{
+    std::lock_guard<std::mutex> lock(surfaceNodeMutex_);
+    return shadowSurfaceNode_;
 }
 
 std::optional<NodeId> Session::GetSurfaceNodeId() const
@@ -208,6 +215,7 @@ void Session::SetLeashWinSurfaceNode(std::shared_ptr<RSSurfaceNode> leashWinSurf
     }
     std::lock_guard<std::mutex> lock(leashWinSurfaceNodeMutex_);
     leashWinSurfaceNode_ = leashWinSurfaceNode;
+    leashWinShadowSurfaceNode_ = leashWinSurfaceNode_ ? leashWinShadowSurfaceNode_->CreateShadowSurfaceNode() : nullptr;
 }
 
 void Session::SetFrameLayoutFinishListener(const NotifyFrameLayoutFinishFunc& func)
@@ -219,6 +227,12 @@ std::shared_ptr<RSSurfaceNode> Session::GetLeashWinSurfaceNode() const
 {
     std::lock_guard<std::mutex> lock(leashWinSurfaceNodeMutex_);
     return leashWinSurfaceNode_;
+}
+
+std::shared_ptr<RSSurfaceNode> Session::GetLeashWinShadowSurfaceNode() const
+{
+    std::lock_guard<std::mutex> lock(leashWinSurfaceNodeMutex_);
+    return leashWinShadowSurfaceNode_;
 }
 
 std::shared_ptr<RSSurfaceNode> Session::GetSurfaceNodeForMoveDrag() const
@@ -4867,5 +4881,23 @@ std::shared_ptr<RSUIContext> Session::GetRSUIContext(const char* caller)
     TLOGD(WmsLogTag::WMS_SCB, "%{public}s: %{public}s, sessionId: %{public}d, screenId:%{public}" PRIu64,
           caller, RSAdapterUtil::RSUIContextToStr(rsUIContext_).c_str(), GetPersistentId(), screenId);
     return rsUIContext_;
+}
+
+std::shared_ptr<RSUIContext> Session::GetRSShadowContext() const
+{
+    if (shadowSurfaceNode_) {
+        return shadowSurfaceNode_->GetRSUIContext();
+    }
+    TLOGE(WmsLogTag::WMS_SCB, "Shadow surface node is nullptr, id: %{public}d.", GetPersistentId());
+    return nullptr;
+}
+
+std::shared_ptr<RSUIContext> Session::GetRSLeashWinShadowContext() const
+{
+    if (leashWinShadowSurfaceNode_) {
+        return leashWinShadowSurfaceNode_->GetRSUIContext();
+    }
+    TLOGE(WmsLogTag::WMS_SCB, "Leash win shadow surface node is nullptr, id: %{public}d.", GetPersistentId());
+    return nullptr;
 }
 } // namespace OHOS::Rosen
