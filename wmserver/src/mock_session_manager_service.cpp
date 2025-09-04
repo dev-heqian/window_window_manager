@@ -30,20 +30,20 @@
 #include <map>
 #include <sstream>
 
-#include "os_account_manager.h"
-#include "window_manager_hilog.h"
-#include "unique_fd.h"
-#include "parameters.h"
-#include "root_scene.h"
-#include "string_ex.h"
-#include "wm_common.h"
-#include "ws_common.h"
-#include "scene_board_judgement.h"
-#include "scene_session_manager_interface.h"
-#include "session_manager_service_interface.h"
-#include "screen_session_manager_lite.h"
 #include "common/include/session_permission.h"
 #include "display_manager.h"
+#include "os_account_manager.h"
+#include "parameters.h"
+#include "root_scene.h"
+#include "scene_board_judgement.h"
+#include "scene_session_manager_interface.h"
+#include "screen_session_manager_lite.h"
+#include "session_manager_service_interface.h"
+#include "string_ex.h"
+#include "unique_fd.h"
+#include "window_manager_hilog.h"
+#include "wm_common.h"
+#include "ws_common.h"
 
 #define PATH_LEN 1024
 #define O_RDWR   02
@@ -66,9 +66,10 @@ const std::string BOOTEVENT_WMS_READY = "bootevent.wms.ready";
 
 class ClientListenerDeathRecipient : public IRemoteObject::DeathRecipient {
 public:
-    explicit ClientListenerDeathRecipient(int32_t userId, int32_t displayId, int32_t pid, bool isLite)
+    ClientListenerDeathRecipient(int32_t userId, int32_t displayId, int32_t pid, bool isLite)
         : userId_(userId), displayId_(displayId), pid_(pid), isLite_(isLite)
-    {}
+    {
+    }
 
     void OnRemoteDied(const wptr<IRemoteObject>& wptrDeath) override
     {
@@ -298,7 +299,6 @@ ErrCode MockSessionManagerService::GetSessionManagerServiceByUserId(int32_t user
     sessionManagerService = GetSessionManagerServiceByUserId(userId);
     return ERR_OK;
 }
-
 
 sptr<IRemoteObject> MockSessionManagerService::GetSessionManagerServiceByUserId(int32_t userId)
 {
@@ -869,7 +869,7 @@ int MockSessionManagerService::DumpSessionInfo(const std::vector<std::string>& a
     }
     sptr<ISceneSessionManager> sceneSessionManagerProxy = iface_cast<ISceneSessionManager>(defaultSceneSessionManager_);
     if (sceneSessionManagerProxy == nullptr) {
-        WLOGFW("sessionManagerServiceProxy is nullptr");
+        TLOGW(WmsLogTag::WMS_SCB, "sessionManagerServiceProxy is nullptr");
         return -1;
     }
     WSError ret = sceneSessionManagerProxy->GetSessionDumpInfo(args, dumpInfo);
@@ -968,7 +968,7 @@ void MockSessionManagerService::GetProcessSurfaceNodeIdByPersistentId(const int3
         persistentIds.begin(), [](uint64_t id) { return static_cast<int32_t>(id); });
     sptr<ISceneSessionManager> sceneSessionManagerProxy = iface_cast<ISceneSessionManager>(defaultSceneSessionManager_);
     if (sceneSessionManagerProxy == nullptr) {
-        WLOGFW("sessionManagerServiceProxy is nullptr");
+        TLOGW(WmsLogTag::WMS_SCB, "sessionManagerServiceProxy is nullptr");
         return;
     }
     WMError ret = sceneSessionManagerProxy->GetProcessSurfaceNodeIdByPersistentId(
@@ -1078,10 +1078,8 @@ sptr<IRemoteObject> MockSessionManagerService::GetSceneSessionManagerByUserId(in
     return remoteObject;
 }
 
-ErrCode MockSessionManagerService::GetSceneSessionManagerCommon(
-    int32_t userId,
-    sptr<IRemoteObject>& result,
-    bool isLite)
+ErrCode
+    MockSessionManagerService::GetSceneSessionManagerCommon(int32_t userId, sptr<IRemoteObject>& result, bool isLite)
 {
     int32_t clientUserId = GetUserIdByCallingUid();
     if (clientUserId <= INVALID_USER_ID) {
