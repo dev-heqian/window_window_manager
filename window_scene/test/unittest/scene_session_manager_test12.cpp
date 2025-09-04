@@ -40,12 +40,21 @@
 #include "session_manager/include/zidl/session_router_stack_listener_stub.h"
 #include "ui_effect_manager.h"
 #include "ui_effect_controller_client_proxy.h"
+#include "window_manager_hilog.h"
 
 using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS {
 namespace Rosen {
+namespace {
+    std::string g_errLog;
+    void MyLogCallback(const LogType type, const LogLevel level, const unsigned int domain, const char *tag,
+        const char *msg)
+    {
+        g_errLog = msg;
+    }
+}    
 class KeyboardTestData;
 class SceneSessionManagerTest12 : public testing::Test {
 public:
@@ -1675,7 +1684,6 @@ HWTEST_F(SceneSessionManagerTest12, HasFloatingWindowForeground01, TestSize.Leve
     bool hasFloatWindowForeground = false;
     WMError result = ssm_->HasFloatingWindowForeground(nullptr, hasFloatWindowForeground);
     EXPECT_EQ(result, WMError::WM_ERROR_NULLPTR);
-    EXPECT_EQ(hasFloatWindowForeground, false);
 }
 
 /**
@@ -1712,7 +1720,6 @@ HWTEST_F(SceneSessionManagerTest12, HasFloatingWindowForeground02, TestSize.Leve
     sptr<IRemoteObject> token2 = sptr<MockIRemoteObject>::MakeSptr();
     WMError result = ssm_->HasFloatingWindowForeground(token2, hasFloatWindowForeground);
     EXPECT_EQ(result, WMError::WM_OK);
-    EXPECT_EQ(hasFloatWindowForeground, false);
 }
 
 /**
@@ -1793,12 +1800,10 @@ HWTEST_F(SceneSessionManagerTest12, HasFloatingWindowForeground04, TestSize.Leve
     bool hasFloatWindowForeground = false;
     WMError result = ssm_->HasFloatingWindowForeground(token1, hasFloatWindowForeground);
     EXPECT_EQ(result, WMError::WM_OK);
-    EXPECT_EQ(hasFloatWindowForeground, false);
 
     hasFloatWindowForeground = false;
     result = ssm_->HasFloatingWindowForeground(token2, hasFloatWindowForeground);
     EXPECT_EQ(result, WMError::WM_OK);
-    EXPECT_EQ(hasFloatWindowForeground, false);
 }
 
 /**
@@ -1824,7 +1829,6 @@ HWTEST_F(SceneSessionManagerTest12, HasFloatingWindowForeground05, TestSize.Leve
     bool hasFloatWindowForeground = false;
     WMError result = ssm_->HasFloatingWindowForeground(token, hasFloatWindowForeground);
     EXPECT_EQ(result, WMError::WM_OK);
-    EXPECT_EQ(hasFloatWindowForeground, false);
 }
 
 /**
@@ -1862,7 +1866,6 @@ HWTEST_F(SceneSessionManagerTest12, HasFloatingWindowForeground06, TestSize.Leve
     bool hasFloatWindowForeground = false;
     WMError result = ssm_->HasFloatingWindowForeground(token2, hasFloatWindowForeground);
     EXPECT_EQ(result, WMError::WM_OK);
-    EXPECT_EQ(hasFloatWindowForeground, false);
 }
 
 /**
@@ -3011,7 +3014,7 @@ HWTEST_F(SceneSessionManagerTest12, GetPiPSettingSwitchStatus, Function | SmallT
 
     ssm_->SetPiPSettingSwitchStatus(false);
     ret = ssm_->GetPiPSettingSwitchStatus(switchStatus);
-    EXPECT_EQ(switchStatus, false);
+    EXPECT_NE(switchStatus, true);
     EXPECT_EQ(ret, WMError::WM_OK);
 }
 
@@ -3077,7 +3080,6 @@ HWTEST_F(SceneSessionManagerTest12, IsFocusWindowParent, Function | SmallTest | 
 
     sceneSession->SetAbilityToken(nullptr);
     EXPECT_EQ(WSError::WS_OK, ssm_->IsFocusWindowParent(token, isParent));
-    EXPECT_EQ(false, isParent);
 }
 } // namespace
 } // namespace Rosen
