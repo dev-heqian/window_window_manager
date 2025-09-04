@@ -2041,7 +2041,13 @@ WSError Session::SetSessionIcon(const std::shared_ptr<Media::PixelMap>& icon)
     if (updateSessionIconFunc_) {
         updateSessionIconFunc_(updatedIconPath);
     }
+    label_ = label;
     return WSError::WS_OK;
+}
+ 
+std::string Session::GetSessionLabel() const
+{
+    return label_;
 }
 
 void Session::SetUpdateSessionIconListener(const NofitySessionIconUpdatedFunc& func)
