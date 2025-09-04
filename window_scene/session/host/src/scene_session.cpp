@@ -1469,6 +1469,46 @@ WSError SceneSession::SetAspectRatio(float ratio)
     }, __func__);
 }
 
+WSError SceneSession::SetContentAspectRatio(float ratio, bool isPersistent, bool needUpdateRect)
+{
+    PostTask([weakThis = wptr(this), ratio, isPersistent, needUpdateRect, decoration, where = __func__] {
+        auto session = weakThis.promote();
+        if (!session) {
+            TLOGNE(WmsLogTag::WMS_LAYOUT, "%{public}s session is null", where);
+            return WSError::WS_ERROR_DESTROYED_OBJECT;
+        }
+        float vpr = 1.5f; // 1.5f: default virtual pixel ratio
+        auto display = DisplayManager::GetInstance().GetDefaultDisplay();
+        if (display) {
+            vpr = display->GetVirtualPixelRatio();
+            TLOGND(WmsLogTag::WMS_LAYOUT, "%{public}s vpr=%{public}f", where, vpr);
+        }
+        WSError ret = CheckAspectRatioValid(session, ratio, vpr);
+        if (ret != WSError::WS_OK) {
+            return ret;
+        }
+        session->Session::SetAspectRatio(ratio);
+        if (session->moveDragController_) {
+            session->moveDragController_->SetAspectRatio(ratio);
+        }
+        if (isPersistent) {
+            session->SaveAspectRatio(ratio);
+        }
+        if (needUpdateRect) {
+            WSRect adjustedRect = session->GetSessionRect();
+            TLOGNI(WmsLogTag::WMS_LAYOUT, "%{public}s Before adjusting, the id:%{public}d, the current rect:%{public}s, "
+                "ratio:%{public}f", where, session->GetPersistentId(), adjustedRect.ToString().c_str(), ratio);
+            if (session->layoutController_->AdjustRectByAspectRatio(adjustedRect, session->IsDecorEnable())) {
+                TLOGNI(WmsLogTag::WMS_LAYOUT, "%{public}s After adjusting, the id:%{public}d, the adjusted rect:%{public}s",
+                    where, session->GetPersistentId(), adjustedRect.ToString().c_str());
+                session->NotifySessionRectChange(adjustedRect, SizeChangeReason::RESIZE);
+            }
+        }
+        return WSError::WS_OK;
+    }, __func__);
+    return WSError::WS_OK;
+}
+
 /** @note @window.layout */
 WSError SceneSession::UpdateRect(const WSRect& rect, SizeChangeReason reason,
     const std::string& updateReason, const std::shared_ptr<RSTransaction>& rsTransaction)
@@ -8329,6 +8369,18 @@ void SceneSession::SetCustomDecorHeight(int32_t height)
     }
     std::lock_guard lock(customDecorHeightMutex_);
     customDecorHeight_ = height;
+}
+
+int32_t SceneSession::GetVisibleDecorHeight() const
+{
+    if (!IsDecorVisible()) {
+        return 0;
+    }
+    if (!IsDecorEnable()) {
+        return 0;
+    }
+    std::lock_guard lock(customDecorWidthMutex_);
+    return customDecorWidth_ != 0 ? customDecorWidth_ : WINDOW_TITLE_BAR_HEIGHT;
 }
 
 void SceneSession::UpdateGestureBackEnabled()

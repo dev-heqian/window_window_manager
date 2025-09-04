@@ -294,6 +294,7 @@ public:
         bool needNotifyClient = true, bool isExecuteDelayRaise = false);
     WSError RequestSessionBack(bool needMoveToBackground) override;
     WSError SetAspectRatio(float ratio) override;
+    WSError SetContentAspectRatio(float ratio, bool isPersistent, bool needUpdateRect) override;
     WSError SetGlobalMaximizeMode(MaximizeMode mode) override;
     WSError GetGlobalMaximizeMode(MaximizeMode& mode) override;
     WSError UpdateWindowSceneAfterCustomAnimation(bool isAdd) override;
@@ -675,6 +676,8 @@ public:
      */
     int32_t GetCustomDecorHeight() const;
     void SetCustomDecorHeight(int32_t height) override;
+
+    int32_t GetVisibleDecorHeight() const;
 
     WMError UpdateSessionPropertyByAction(const sptr<WindowSessionProperty>& property,
         WSPropertyChangeAction action) override;

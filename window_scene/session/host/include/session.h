@@ -761,6 +761,12 @@ public:
      */
     std::shared_ptr<RSUIContext> GetRSUIContext(const char* caller = "");
 
+    /*
+     * Window Decor
+     */
+    WSError SetDecorVisible(bool isVisible) override;
+    bool IsDecorVisible() const;
+
 protected:
     class SessionLifeCycleTask : public virtual RefBase {
     public:
@@ -1144,6 +1150,11 @@ private:
      */
     uint64_t screenIdOfRSUIContext_ = SCREEN_ID_INVALID;
     std::shared_ptr<RSUIContext> rsUIContext_;
+
+    /*
+     * Window Decor
+     */
+    bool isDecorVisible_ = true;
 };
 } // namespace OHOS::Rosen
 
