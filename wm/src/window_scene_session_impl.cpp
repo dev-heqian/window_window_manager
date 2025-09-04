@@ -5633,6 +5633,26 @@ WSError WindowSceneSessionImpl::PcAppInPadNormalClose()
     return WSError::WS_OK;
 }
 
+void WindowSceneSessionImpl::NotifyForceSplitStatusChange(bool isForceFullScreen)
+{
+    TLOGI(WmsLogTag::WMS_COMPAT, "isForceFullScreen: %{public}u", isForceFullScreen);
+    if (isForceFullScreen_.load() == isForceFullScreen) {
+        TLOGI(WmsLogTag::WMS_COMPAT, "status has not changed");
+        return;
+    }
+    isForceFullScreen_.store(isForceFullScreen);
+    const auto& windowRect = GetRect();
+    NotifySizeChange(windowRect, WindowSizeChangeReason::FORCE_SPLIT_CHANGE);
+    NotifyGlobalDisplayRectChange(windowRect, WindowSizeChangeReason::FORCE_SPLIT_CHANGE);
+
+    auto hostSession = GetHostSession();
+    if (hostSession) {
+        hostSession->NotifyForceSplitStatusChange(isForceFullScreen);
+    } else {
+        TLOGW(WmsLogTag::WMS_COMPAT, "hostSession is nullptr");
+    }
+}
+
 WSError WindowSceneSessionImpl::NotifyCompatibleModePropertyChange(const sptr<CompatibleModeProperty> property)
 {
     if (IsWindowSessionInvalid()) {
