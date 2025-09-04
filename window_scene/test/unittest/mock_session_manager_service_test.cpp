@@ -22,7 +22,7 @@
 
 #include "scene_session_manager.h"
 #include "session_manager_service_proxy.h"
-#include "../mock/mock_accesstoken_kit.h"
+#include "mock_accesstoken_kit.h"
 #include "wm_common.h"
 
 using namespace testing;
